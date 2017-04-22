@@ -54,6 +54,9 @@ The error_state can only be reached if initialization fails or there is a proble
 
 # Credit and  Contributions
 The project was completed by:
-Surya Chittiboyana
+
+Surya Chittiboyana 
+
 Derek Chopp
+
 James Radwill
