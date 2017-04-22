@@ -11,7 +11,7 @@ This project was completed for EE5900: Introduction to Robotics at Michigan Tech
 # Implementation
 This package was implemented as a state machine using smatch. A graphic of the state machine and a description of the states is displayed below.
 
-![](https://github.com/jtradwil/hypnotic_babbling/blob/master/new_state_machine.JPG)
+![](https://github.com/jtradwil/hypnotic_babbling/blob/master/new_state_machine.jpg)
 
 ## init_state
 Performs initialization stuff.
