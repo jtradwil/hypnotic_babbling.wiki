@@ -37,7 +37,8 @@ The go_home_state uses move base to return to the robot’s starting position. O
 
 ### wait_state
 In the wait state the robot waits to be presented with an alvar tag indicating its target. Once a tag is presented, the state concludes and proceeds to the nav_to_target state.
-nav_to_target_state
+
+### nav_to_target_state
 The nav_to_target state uses move base to navigate to the desired rabbit’s location. Once it has reached the target it will go on to the count_eggs_state.
 
 ### count_eggs_state
