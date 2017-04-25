@@ -9,7 +9,7 @@ This project was completed for EE5900: Introduction to Robotics at Michigan Tech
 * And finally, display the number and color of the eggs in a pleasant way. 
 
 # Implementation
-This project contains two pieces of software intended to be run in conjunction with each other. One to run and the robot to perform the majority of the work and a separate node to run on a laptop to see the egg count.
+This project contains two pieces of software intended to be run in conjunction with each other. One to run on the robot to perform the majority of the work and a separate node to run on a laptop to see the egg count.
 
 ## Primary Package 
 This package was implemented as a state machine using smatch. A graphic of the state machine and a description of the states is displayed below.
