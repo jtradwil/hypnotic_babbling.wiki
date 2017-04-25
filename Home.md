@@ -9,6 +9,9 @@ This project was completed for EE5900: Introduction to Robotics at Michigan Tech
 * And finally, display the number and color of the eggs in a pleasant way. 
 
 # Implementation
+This project contains two pieces of software intended to be run in conjunction with each other. One to run and the robot to perform the majority of the work and a separate node to run on a laptop to see the egg count.
+
+## Primary Package 
 This package was implemented as a state machine using smatch. A graphic of the state machine and a description of the states is displayed below.
 
 ![](https://github.com/jtradwil/hypnotic_babbling/blob/master/new_state_machine.jpg)
@@ -44,6 +47,8 @@ After the count has been determined the values are published to the parameter se
 ### error_state
 The error_state can only be reached if initialization fails or there is a problem counting eggs.
 
+##Egg Display
+The egg display node is meant to run on a laptop to display the number of eggs that the robot finds at each location. It displays the rabbit ID, and a count for each of the six possible color eggs.
 
 # Instructions and Use
 
