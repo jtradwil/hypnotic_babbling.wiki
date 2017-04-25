@@ -47,7 +47,7 @@ After the count has been determined the values are published to the parameter se
 ### error_state
 The error_state can only be reached if initialization fails or there is a problem counting eggs.
 
-##Egg Display
+## Egg Display
 The egg display node is meant to run on a laptop to display the number of eggs that the robot finds at each location. It displays the rabbit ID, and a count for each of the six possible color eggs.
 
 # Instructions and Use
