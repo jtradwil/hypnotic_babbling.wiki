@@ -51,8 +51,24 @@ The error_state can only be reached if initialization fails or there is a proble
 The egg display node is meant to run on a laptop to display the number of eggs that the robot finds at each location. It displays the rabbit ID, and a count for each of the six possible color eggs.
 
 # Instructions and Use
+To use this project, clone this repository on one of the MTU Jackals or a similarly configured one and build the workspace.
 
-Will including operating instructions later.
+`cd <your directory>/hypnotic_babbling/final_ws`
+
+`catkin_make`
+
+Then source the setup file:
+
+`source ./devel/setup.bash`
+
+Finally to launch the package:
+
+`roslaunch egg_hunt jackal.launch`
+
+
+To run the egg display node on your laptop you need to similarly clone the repository and build the workspace. You also need to source the remote-jackal.sh file to set the rosmaster to the robot. Then to run the node, simply:
+
+`rosrun egg_hunt DispCnt.py`
 
 # Credit and  Contributions
 The project was completed by:
