@@ -20,7 +20,7 @@ This package was implemented as a state machine using smatch. A graphic of the s
 Performs initialization stuff.
 
 ### map_state
-In the map_state the robots environment is mapped. The robot explores the environment using a wall following algorithm that incorporates a PID controller to maintain an appropriate distance from walls and obstacles. When the robot has returned to point from which it started it is determined that the entire environment has been navigate.
+In the map_state the robot's environment is mapped. The robot explores the environment using a wall following algorithm that incorporates a PID controller to maintain an appropriate distance from walls and obstacles. When the robot has returned to the point from which it started it is determined that the entire environment has been navigate.
 
 If an alvar tag is encountered during mapping its location is recorded. If all of the markers are found during the 
 map_state it will proceed to the go_home_state. If all of the rabbits are not found it goes to the explore_state.
@@ -40,7 +40,7 @@ In the wait state the robot waits to be presented with an alvar tag indicating i
 The nav_to_target state uses move base to navigate to the desired rabbit’s location. Once it has reached the target it will go on to the count_eggs_state.
 
 ### count_eggs_state
-The count_eggs_state tries to determine the number and color of the eggs in the cameras frame. The algorithm that was developed to do this works in several steps. First the entire image is masked to determine locations with high saturation and value. These locations are used to crop the height of the image, hopefully to remove the basket and the plush rabbit. Then the image is masked for each individual color. The size of these potential eggs are gathered and the median is found. The outliers are then discarded and the average size is calculated. The potential eggs that are within a certain percentage of the average size are deemed to be eggs, their quantity and color are recorded.
+The count_eggs_state tries to determine the number and color of the eggs in the cameras frame. The algorithm that was developed to do this works in several steps. First the entire image is masked to determine locations with high saturation and value. These locations are used to crop the height of the image, hopefully to remove the basket and the plush rabbit. Then the image is masked for each individual color. The size of each potential egg is used to calculate an average size. The potential eggs that are within a certain percentage of the average size are deemed to be eggs, their quantity and color are recorded.
 
 After the count has been determined the values are published to the parameter server to be displayed in the count display utility. And the state machine goes back to the go_home_state.
 
@@ -66,7 +66,7 @@ Finally to launch the package:
 `roslaunch egg_hunt jackal.launch`
 
 
-To run the egg display node on your laptop you need to similarly clone the repository and build the workspace. You also need to source the remote-jackal.sh file to set the rosmaster to the robot. Then to run the node, simply:
+To run the egg display node on your laptop you need to similarly clone the repository and build the workspace. You also need to source the remote-jackal.sh file to set the ros_master to the robot. Then to run the node, simply:
 
 `rosrun egg_hunt DispCnt.py`
 
@@ -78,3 +78,5 @@ Surya Chittiboyana
 Derek Chopp
 
 James Radwill
+
+For EE5900 Introduction to Robotics.
