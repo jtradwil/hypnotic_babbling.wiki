@@ -20,12 +20,7 @@ Performs initialization stuff.
 In the map_state the robots environment is mapped. The robot explores the environment using a wall following algorithm that incorporates a PID controller to maintain an appropriate distance from walls and obstacles. When the robot has returned to point from which it started it is determined that the entire environment has been navigate.
 
 If an alvar tag is encountered during mapping its location is recorded. If all of the markers are found during the 
-map_state it will proceed to the go_home_state. If all markers are not found during the map_state, the resultant map is analyzed for possible rabbit locations. If possible locations are found it will go to the interrogate_state. If all of the rabbits are not found and no likely rabbit locations can be found in the map it goes to the explore_state.
-
-### interrogate_state
-The interrogate_state is reached when the location of all of rabbits is not known but there are known likely locations. Each of these likely locations is visited by the robot and poses are achieved in 90 degree increments around the possible rabbit. If any alvar tags are encountered their location is recorded.
-
-If all of the rabbits are found the state machine will proceed to the go_home_state. If none of them are found it will go to the explore_state.
+map_state it will proceed to the go_home_state. If all of the rabbits are not found it goes to the explore_state.
 
 ### explore_state
 The explore_state is a last ditch effort to find the location of the rabbits. This node works by dividing the map into four quadrants, then picking an unoccupied spot in each quadrant to visit. At each location the robot will achieve poses in 90 degree increment.
@@ -44,8 +39,7 @@ The nav_to_target state uses move base to navigate to the desired rabbit’s loc
 ### count_eggs_state
 The count_eggs_state tries to determine the number and color of the eggs in the cameras frame. The algorithm that was developed to do this works in several steps. First the entire image is masked to determine locations with high saturation and value. These locations are used to crop the height of the image, hopefully to remove the basket and the plush rabbit. Then the image is masked for each individual color. The size of these potential eggs are gathered and the median is found. The outliers are then discarded and the average size is calculated. The potential eggs that are within a certain percentage of the average size are deemed to be eggs, their quantity and color are recorded.
 
-After the count has been determined it is displayed in pleasant pop up window. And the state machine goes back to the 
-go_home_state.
+After the count has been determined the values are published to the parameter server to be displayed in the count display utility. And the state machine goes back to the go_home_state.
 
 ### error_state
 The error_state can only be reached if initialization fails or there is a problem counting eggs.
