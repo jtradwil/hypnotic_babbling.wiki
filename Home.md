@@ -65,6 +65,7 @@ Finally to launch the package:
 
 `roslaunch egg_hunt jackal.launch`
 
+To start the execution press the 'O' button on the controller. The execution will end by pressing the 'X'.
 
 To run the egg display node on your laptop you need to similarly clone the repository and build the workspace. You also need to source the remote-jackal.sh file to set the ros_master to the robot. Then to run the node, simply:
 
